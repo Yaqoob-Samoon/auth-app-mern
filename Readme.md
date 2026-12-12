@@ -1,110 +1,76 @@
-AuthApp 🔐 (MERN Stack Authentication)
-AuthApp is a full-stack MERN authentication application that demonstrates secure and real-world user authentication using modern web technologies.
-This project focuses on clean architecture, secure authentication, and scalable code structure.
-🚀 What is AuthApp?
-AuthApp allows users to:
-Register a new account
-Login securely
-Access protected routes
-Logout safely
-It follows industry-standard authentication practices used in production-level applications.
-🧱 Tech Stack
-Frontend
-React (Vite)
-React Router DOM
-Axios
-Context API
-Tailwind CSS
-Backend
-Node.js
-Express.js
-MongoDB (Mongoose)
-JSON Web Token (JWT)
-bcrypt.js
-🔑 Core Features
-User Signup & Login
-Password Hashing using bcrypt
-JWT-based Authentication
-Protected Routes & Middleware
-Token Storage (LocalStorage)
-Clean & Modular Code Structure
-📁 Project Structure
-AuthApp/
-│
-├── backend/
-│   ├── controllers/
-│   ├── database/
-│   ├── middlewares/
-│   ├── models/
-│   ├── routes/
-│   ├── server.js
-│   └── package.json
-│
-├── frontend/
-│   ├── public/
-│   ├── src/
-│   │   ├── api/
-│   │   ├── components/
-│   │   ├── context/
-│   │   ├── pages/
-│   │   ├── App.jsx
-│   │   ├── main.jsx
-│   │   └── index.css
-│   ├── vite.config.js
-│   └── package.json
-│
-├── .gitignore
-└── README.md
-⚙️ How Authentication Works
-User registers with email & password
-Password is hashed before saving to MongoDB
-On login, credentials are verified
-JWT token is generated and sent to client
-Client stores token and accesses protected routes
-JWT works like a secure digital access token 🎟️
-🛠️ Installation & Setup
-1️⃣ Clone the Repository
-git clone https://github.com/your-username/auth-app-mern.git](https://github.com/Yaqoob-Samoon/auth-app-mern.git 
+# AuthApp: MERN Authentication
+
+Sign-up, login and role-based access for students and teachers, built with React, Express and MongoDB.
+
+**Live demo:** https://auth-app-mern-green.vercel.app
+
+![Sign-up page](docs/signup.png)
+
+## Features
+
+- Sign-up and login, with passwords hashed using bcrypt
+- JWT stored in an HTTP-only cookie, valid for 2 hours
+- Separate pages and API routes for students and teachers
+- Route guards on both the React side and the Express side
+- CORS limited to the allowed frontend URLs
+
+## How login works
+
+```mermaid
+sequenceDiagram
+  participant B as Browser
+  participant A as Express API
+  participant D as MongoDB
+  B->>A: POST /api/users/login
+  A->>D: Find user by email
+  A->>A: Compare password with bcrypt
+  A-->>B: JWT in an HTTP-only cookie
+  B->>A: GET /api/users/student (cookie sent automatically)
+  A->>A: Verify JWT, then check role
+  A-->>B: Protected data
+```
+
+## API
+
+| Method | Route | Access |
+| --- | --- | --- |
+| POST | `/api/users/signup` | Public |
+| POST | `/api/users/login` | Public |
+| GET | `/api/users/test` | Logged in |
+| GET | `/api/users/student` | Student |
+| GET | `/api/users/teacher` | Teacher |
+
+## Run it
+
+You need Node.js and a MongoDB database.
+
+```bash
+git clone https://github.com/Yaqoob-Samoon/auth-app-mern.git
 cd auth-app-mern
-2️⃣ Backend Setup
+
+# API: http://localhost:3000
 cd backend
+cp .env.example .env      # then fill in your values
 npm install
-Create a .env file:
-PORT=5000
-MONGO_URI=your_mongodb_connection_string
-JWT_SECRET=your_jwt_secret
-Run backend server:
 npm start
-Backend runs on:
-http://localhost:5000
-3️⃣ Frontend Setup
+```
+
+```bash
+# Frontend: http://localhost:5173
 cd frontend
+cp .env.example .env
 npm install
 npm run dev
-Frontend runs on:
-http://localhost:5173
+```
 
-🔐 API Endpoints (Example)
-Method	Endpoint	Description
-POST	/api/auth/register	Register new user
-POST	/api/auth/login	Login user
-GET	/api/auth/profile	Protected user route
-📌 Best Practices Used
-MVC Architecture
-Environment Variables
-Secure Password Hashing
-JWT & Middleware Authentication
-Scalable Folder Structure
-🎯 Learning Outcomes
-Understanding real-world authentication flows
-MERN stack integration
-JWT & middleware usage
-Secure backend development practices
-📷 Screenshots
-Add screenshots of Login & Register pages here
-📜 License
-This project is built for learning and educational purposes.
-👨‍💻 Author
-Yaqoob Samoon
-MERN Stack Developer | Computer Science Student
-⭐ If you like this project, consider giving it a star!
+When deploying, set `CLIENT_URL` to the frontend URL and `NODE_ENV=production` on the API so cookies work across sites.
+
+## Next steps
+
+- [ ] Refresh tokens, so users stay logged in safely
+- [ ] A logout route that clears the cookie
+- [ ] A `/me` route that returns the current user after a page refresh
+
+## Author
+
+**Yaqoob Samoon** · [GitHub](https://github.com/Yaqoob-Samoon) · [LinkedIn](https://www.linkedin.com/in/yaqoob-samoon-2a981a265/)

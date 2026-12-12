@@ -4,7 +4,8 @@ require("dotenv").config();
 exports.auth = (req, res, next) => {
   try {
     // Fix: safely extract token from Authorization header if it exists
-    let token = req.cookies.token || req.body.token;
+    // req.body is undefined on requests without a body (e.g. GET), so use ?.
+    let token = req.cookies?.token || req.body?.token;
     if (req.header("Authorization")) {
       token = req.header("Authorization").replace("Bearer ", "");
     }
